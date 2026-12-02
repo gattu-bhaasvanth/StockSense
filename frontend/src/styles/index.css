@@ -1,0 +1,265 @@
+/* StockSense — Obsidian Design System (Pure black base, electric indigo accent, ultra clean) */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-base: #050608;
+  --bg-surface: #0a0a0a;
+  --bg-elevated: #111111;
+  --bg-overlay: #161616;
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.55);
+  --text-muted: rgba(255, 255, 255, 0.28);
+  --accent: #6366f1;
+  --accent-hover: #818cf8;
+  --accent-dim: rgba(99, 102, 241, 0.12);
+  --accent-glow: rgba(99, 102, 241, 0.15);
+  --bull: #22c55e;
+  --bull-dim: rgba(34, 197, 94, 0.12);
+  --bear: #ef4444;
+  --bear-dim: rgba(239, 68, 68, 0.12);
+  --neutral: rgba(255, 255, 255, 0.4);
+
+  --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar: 4px, transparent track, 0.1 thumb, 0.2 thumb hover */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Hide scrollbar utility (scrollbar width 0 / hidden scrollbar) */
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Trending ticker chips container */
+.trending-chips-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+/* JetBrains Mono for ALL numbers, prices, percentages, ticker symbols, scores, timestamps */
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* Obsidian Surface Card: 24px padding, 6px border-radius, no decorative box-shadow */
+.glass-panel {
+  background: #0a0a0a;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 24px;
+}
+
+.card,
+[class*="-card"],
+[class*="card"],
+.stock-card,
+.news-card,
+.sector-card,
+.watchlist-panel,
+.comparison-panel,
+.glass-panel {
+  background: #0a0a0a;
+}
+
+.analytics-card {
+  background: linear-gradient(180deg, #111319 0%, #0B0D11 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
+}
+
+.sector-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .sector-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .sector-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.news-card:hover { 
+  transform: translateY(-1px);
+  transition: transform 200ms ease,
+              border-color 200ms ease;
+}
+
+.search-input:focus {
+  border-color: rgba(99,102,241,0.5);
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.08);
+  transition: all 150ms ease;
+}
+
+header,
+.navbar {
+  background: #000000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Section Labels: 10px, font-weight 500, letter-spacing 0.1em, uppercase, var(--text-muted) */
+.section-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  display: block;
+}
+
+/* Analyze Button: solid var(--accent), 5px border-radius, 120ms transition */
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  padding: 0 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: none;
+  transition: background 120ms ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Badges: text only, 1px border, 3px radius, 10px font */
+.badge-bullish {
+  background: transparent;
+  color: var(--bull);
+  border: 1px solid var(--bull-dim);
+  border-radius: 3px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badge-bearish {
+  background: transparent;
+  color: var(--bear);
+  border: 1px solid var(--bear-dim);
+  border-radius: 3px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badge-neutral {
+  background: transparent;
+  color: var(--neutral);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+
+
+/* Loading Spinner */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border-subtle);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+/* Aurora background keyframes */
+@keyframes aurora1 {
+  0%   { transform: translate(0px, 0px) scale(1); }
+  33%  { transform: translate(40px, -30px) scale(1.1); }
+  66%  { transform: translate(-20px, 40px) scale(0.95); }
+  100% { transform: translate(30px, 20px) scale(1.05); }
+}
+@keyframes aurora2 {
+  0%   { transform: translate(0px, 0px) scale(1); }
+  50%  { transform: translate(-50px, 30px) scale(1.15); }
+  100% { transform: translate(20px, -40px) scale(0.9); }
+}
+@keyframes aurora3 {
+  0%   { transform: translateX(-50%) scale(1); }
+  50%  { transform: translateX(-40%) scale(1.2); }
+  100% { transform: translateX(-60%) scale(0.85); }
+}
